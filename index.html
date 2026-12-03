@@ -9,7 +9,7 @@
 <meta name="description" content="شاورما السوري — شاورما سوري على أصولها في كفر الشيخ. النص متر™، ماسو™، صوص السوري™. الخط الساخن 17452.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@600;700;800&family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@600;700;800&family=Cairo:wght@400;600;700;800;900&family=Great+Vibes&display=swap" rel="stylesheet">
 <style>
 /* ============ شاورما السوري — Baloo Bhaijaan 2 + Cairo ============ */
 :root{
@@ -280,6 +280,13 @@ body:not(.light) .dlv-nums{color:var(--gold)}
 footer{background:#1A0205;color:#C9A86F;padding:22px 0 110px;font-size:13.5px;font-weight:700}
 footer .wrap{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;align-items:center}
 footer b{color:var(--gold);font-family:'Baloo Bhaijaan 2'}
+.signature{display:inline-flex;align-items:center;gap:10px;direction:ltr;padding:2px 0}
+.signature::before,.signature::after{content:"";height:1px;width:36px;flex:0 0 auto}
+.signature::before{background:linear-gradient(90deg,transparent,rgba(251,199,53,.9))}
+.signature::after{background:linear-gradient(90deg,rgba(251,199,53,.9),transparent)}
+.sig-orn{color:var(--gold);font-size:10px;line-height:1;opacity:.95}
+.sig-name{font-family:'Great Vibes','Baloo Bhaijaan 2',cursive;font-size:30px;font-weight:400;line-height:1.15;color:var(--gold);letter-spacing:.02em;white-space:nowrap;text-shadow:0 2px 14px rgba(251,199,53,.25)}
+@media(max-width:560px){.signature::before,.signature::after{width:22px}.sig-name{font-size:26px}}
 /* ============ الشريط السفلي + السلة ============ */
 .order-bar{position:fixed;bottom:0;inset-inline:0;z-index:55;display:flex;gap:8px;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:rgba(35,4,8,.94);border-top:1.5px solid rgba(251,199,53,.4);backdrop-filter:blur(10px);transition:transform .35s ease}
 .order-bar.bar-hidden{transform:translateY(115%)}
@@ -656,7 +663,7 @@ footer b{color:var(--gold);font-family:'Baloo Bhaijaan 2'}
 <footer>
   <div class="wrap">
     <span><b>شاورما السوري</b> — SYRIAN SHAWERMA · كفر الشيخ</span>
-    <span>موقع تجريبي (ديمو).</span>
+    <span class="signature" dir="ltr" aria-label="Yousef Hammad"><span class="sig-orn" aria-hidden="true">✦</span><span class="sig-name">Yousef Hammad</span><span class="sig-orn" aria-hidden="true">✦</span></span>
   </div>
 </footer>
 
