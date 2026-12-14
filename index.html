@@ -793,10 +793,20 @@ $$('.sheet').forEach(function(s){
   var half = '';
   words.forEach(function(w){ half += '<span>' + w + '</span><i>✦</i>'; });
   var track = $('#mqTrack');
-  track.innerHTML = '<div class="half">' + half + '</div><div class="half">' + half + '</div>';
+  var x = 0, last = null, halfWidth = 0;
+  function build(){
+    track.innerHTML = '<div class="half">' + half + '</div>';
+    var setWidth = track.children[0].offsetWidth || 1;
+    var copies = Math.max(1, Math.ceil((window.innerWidth + 240) / setWidth));
+    var repeated = '';
+    for (var i = 0; i < copies; i++) repeated += half;
+    track.innerHTML = '<div class="half">' + repeated + '</div><div class="half">' + repeated + '</div>';
+    halfWidth = track.children[0].offsetWidth || 0;
+    if (halfWidth) x = x % halfWidth;
+  }
+  build();
   if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    var x = 0, last = null, halfWidth = 0;
-    function measure(){ halfWidth = track.children[0] ? track.children[0].offsetWidth : 0; if (halfWidth) x = x % halfWidth; }
+    function measure(){ build(); }
     function tick(now){
       if (last === null) last = now;
       var dt = Math.min(now - last, 50); last = now;
